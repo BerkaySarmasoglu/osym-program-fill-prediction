@@ -1,5 +1,9 @@
-# Raw source files (large PDFs). URLs and checksums are kept in data/raw/SOURCES.md.
-data/raw/**/*.pdf
+# Raw source files (PDF, Excel or any other format) are never committed.
+# Directories, placeholders and the source log stay tracked.
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+!data/raw/SOURCES.md
 
 # Personal experiments; only project.ipynb is submitted.
 scratch/
