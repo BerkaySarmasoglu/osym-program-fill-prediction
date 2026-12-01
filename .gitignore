@@ -1,0 +1,25 @@
+# Raw source files (large PDFs). URLs and checksums are kept in data/raw/SOURCES.md.
+data/raw/**/*.pdf
+
+# Personal experiments; only project.ipynb is submitted.
+scratch/
+
+# Jupyter
+.ipynb_checkpoints/
+*.slides.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/settings.local.json
