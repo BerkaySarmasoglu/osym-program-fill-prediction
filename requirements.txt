@@ -1,0 +1,23 @@
+# Python 3.12. Install into the project venv:  .venv/bin/python -m pip install -r requirements.txt
+# Versions are pinned because results depend on them: scikit-learn 1.5 and 1.9 build different
+# StratifiedGroupKFold folds and different random forests from the same code and seed.
+
+# Data and models
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+# Reading the ÖSYM Table 4 workbooks (pandas.read_excel needs it for .xlsx)
+openpyxl==3.1.5
+
+# Styled tables in the notebook (pandas DataFrame.style)
+jinja2==3.1.6
+
+# Running the notebook and exporting slides (jupyter nbconvert --to slides)
+ipykernel==7.4.0
+nbconvert==7.17.2
+
+# Not needed: the Table 1 anchors are constants in scripts/parse_osym.py.
+# Only to re-read the "Sayısal Bilgiler" PDFs by hand (scratch/read_pdf.py):
+# pdfplumber
