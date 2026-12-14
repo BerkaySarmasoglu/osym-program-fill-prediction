@@ -1,4 +1,6 @@
-"""Build data/processed/programs.csv: one row per program in the 2025 and 2026 cohorts.
+"""Build data/processed/programs.csv: one row per program in the 2024, 2025 and 2026 cohorts.
+
+2023 is read only as the history (lag features) of the 2024 cohort.
 
 Out-of-scope rows are kept with an `exclusion_reason` so that the notebook can show
 the cleaning funnel. Outcome columns of the cohort year carry the prefix `outcome_`.
@@ -12,7 +14,8 @@ import pandas as pd
 from make_university_mapping import REGION_OF
 from parse_osym import DEMO, INTERIM, tr_lower
 
-COHORTS = (2025, 2026)
+COHORTS = (2024, 2025, 2026)
+HISTORY_ONLY = 2023
 SUFFIX = re.compile(r"\(([^()]*)\)")  # "Hukuk (İngilizce) (Burslu)" -> "İngilizce", "Burslu"
 OTHER_LANGUAGES = {"almanca", "fransızca", "arapça", "rusça", "ispanyolca", "italyanca", "çince",
                    "japonca", "korece", "farsça", "ermenice", "bulgarca", "boşnakça", "yunanca",
@@ -57,6 +60,10 @@ def exclusion_reason(row: pd.Series) -> str:
         return "4 campus located in KKTC"
     if row["quota"] == 0:
         return "5 zero quota"
+    if "(iö)" in name:
+        # Evening education exists only in 2023. These programs are not offered any more, so they
+        # must not enter the 2024 department and university fill rates.
+        return "6 evening education (2023 only)"
     return ""
 
 
@@ -151,7 +158,7 @@ def add_history(cur: pd.DataFrame, prev: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     years = {}
-    for year in (2024, *COHORTS):
+    for year in (HISTORY_ONLY, *COHORTS):
         raw = pd.read_csv(INTERIM / f"table4_{year}.csv", dtype={"program_code": str})
         years[year] = add_attributes(raw)
     parts = []
@@ -166,7 +173,7 @@ def main() -> None:
                "school_first_min_score", "school_first_max_score"]
     out = out.rename(columns={c: f"outcome_{c}" for c in outcome}).drop(columns=["name_key"])
     out = out.sort_values(["cohort", "program_code"]).reset_index(drop=True)
-    out.to_csv(DEMO / "data" / "processed" / "programs.csv", index=False)
+    out.to_csv(DEMO / "data" / "processed" / "programs.csv", index=False, lineterminator="\n")
 
     print("rows:", len(out), "columns:", out.shape[1])
     s = out[out["exclusion_reason"].fillna("").eq("")]

@@ -2,8 +2,8 @@
 import numpy as np
 import pandas as pd
 
-from build_dataset import add_attributes, exclusion_reason, faculty_group, match_previous
-from parse_osym import DEMO, INTERIM, RAW_PATTERNS, TABLE1, parse_year, table1_totals, tr_lower
+from build_dataset import COHORTS, add_attributes, exclusion_reason, faculty_group, match_previous
+from parse_osym import DEMO, INTERIM, RAW_PATTERNS, check_table1, parse_year, read_raw, tr_lower
 
 
 def row(**kw) -> pd.Series:
@@ -19,6 +19,8 @@ def test_text_rules() -> None:
     assert exclusion_reason(row(program_name="Tarih (Açıköğretim)")).startswith("2")
     assert exclusion_reason(row(program_name="Tarih (Uzaktan Öğretim)")) == ""
     assert exclusion_reason(row(unit="İTÜ-KKTC Eğitim Araştırma Yerleşkesi")).startswith("4")
+    assert exclusion_reason(row(program_name="İşletme (İÖ)")).startswith("6")
+    assert exclusion_reason(row(program_name="Fizik (İngilizce) (İÖ)")).startswith("6")
     assert faculty_group("MÜHENDİSLİK FAKÜLTESİ") == faculty_group("Mühendislik Fakültesi") == "engineering"
 
 
@@ -44,8 +46,9 @@ def test_matching() -> None:
 
 def test_files() -> None:
     for year in RAW_PATTERNS:
-        fresh = parse_year(year)
-        assert table1_totals(fresh) == TABLE1[year]
+        raw = read_raw(year)
+        fresh = parse_year(year, raw)
+        check_table1(year, fresh, raw)  # raises ValueError on a mismatch
         saved = pd.read_csv(INTERIM / f"table4_{year}.csv", dtype={"program_code": str})
         pd.testing.assert_frame_equal(fresh, saved, check_dtype=False)
 
@@ -54,10 +57,11 @@ def test_processed() -> None:
     d = pd.read_csv(DEMO / "data/processed/programs.csv", dtype={"program_code": str})
     s = d[d["exclusion_reason"].isna()]
     assert not d.duplicated(["cohort", "program_code"]).any()
+    assert sorted(d["cohort"].unique()) == list(COHORTS)
     assert s["city"].notna().all() and s["region"].notna().all()
     assert (s["is_underfilled"] == (s["outcome_placed"] < s["quota"])).all()
     # Recompute lag features through an independent path for every code match.
-    for cohort in (2025, 2026):
+    for cohort in COHORTS:
         prev = pd.read_csv(INTERIM / f"table4_{cohort - 1}.csv", dtype={"program_code": str}).set_index("program_code")
         cur = s[(s["cohort"] == cohort) & s["match_type"].eq("code")]
         old = prev.loc[cur["program_code"]]
