@@ -43,7 +43,7 @@ def main() -> None:
     mapping = pd.DataFrame({"university": sorted(df["university"].unique())})
     mapping["city"] = mapping["university"].map(find_city)
     mapping["region"] = mapping["city"].map(REGION_OF)
-    mapping.to_csv(DEMO / "data" / "external" / "university_mapping.csv", index=False)
+    mapping.to_csv(DEMO / "data" / "external" / "university_mapping.csv", index=False, lineterminator="\n")
     print(f"mapping: {len(mapping)} universities, {mapping.city.nunique()} cities, {len(MANUAL_CITY)} set by hand")
 
 
