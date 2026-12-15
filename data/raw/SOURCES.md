@@ -5,7 +5,7 @@ so that anyone can download the same files and check that they are byte-identica
 
 - Publisher: ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi), YKS placement results, published statistics.
 - 2024 to 2026: downloaded by hand on **1 December 2026** between 21:11 and 21:13 Turkish time (18:11 to 18:13 UTC).
-- 2023: downloaded by hand from the ÖSYM 2023 YKS placement results page in December 2026 (added later as history for the 2024 cohort).
+- 2023: downloaded by hand on **15 December 2026** at 21:04 Turkish time (18:04 UTC), added later as history for the 2024 cohort.
 - URLs and times were taken from the download metadata that macOS stores with each file.
 - Place each file into `data/raw/{year}/` without renaming it. `scripts/parse_osym.py` finds the Table 4 files by name pattern.
 
@@ -16,7 +16,7 @@ so that anyone can download the same files and check that they are byte-identica
 | 2023 | `tablo4yd_22082023.xlsx` | Table 4 | Yes: lag features of the 2024 cohort (history only) | 1,761,991 |
 | 2023 | `tablo3yd_22082023.xlsx` | Table 3 | No, out of scope | 1,489,738 |
 | 2023 | `sayisalbilgileryd21082023.pdf` | Sayısal Bilgiler, Table 1 | Validation only | 189,809 |
-| 2024 | `tablo-4minmax_b27082024.xlsx` | Table 4: undergraduate (lisans) programs, quota, placed, min/max score | Yes: lag features of the 2025 cohort | 1,774,134 |
+| 2024 | `tablo-4minmax_b27082024.xlsx` | Table 4: undergraduate (lisans) programs, quota, placed, min/max score | Yes: lag features of the 2025 cohort; the 2024 cohort itself only in the extra-year experiment | 1,774,134 |
 | 2024 | `tablo-3minmax_d27082024.xlsx` | Table 3: associate degree (ön lisans) programs | No, out of scope | 1,453,124 |
 | 2024 | `sayisalbilgiler_sd27082024.pdf` | Sayısal Bilgiler, Table 1: state and foundation totals | Validation only (totals are constants in `parse_osym.py`) | 265,705 |
 | 2025 | `tablo4_ykd25082025.xlsx` | Table 4 | Yes: training cohort, lag features of the 2026 cohort | 1,827,026 |
@@ -29,6 +29,9 @@ so that anyone can download the same files and check that they are byte-identica
 ## Download URLs
 
 ```
+https://dokuman.osym.gov.tr/pdfdokuman/2023/YKS/YERLESTIRME/tablo4yd_22082023.xlsx
+https://dokuman.osym.gov.tr/pdfdokuman/2023/YKS/YERLESTIRME/tablo3yd_22082023.xlsx
+https://dokuman.osym.gov.tr/pdfdokuman/2023/YKS/YERLESTIRME/sayisalbilgileryd21082023.pdf
 https://dokuman.osym.gov.tr/pdfdokuman/2024/YKS/YERLESTIRME/tablo-4minmax_b27082024.xlsx
 https://dokuman.osym.gov.tr/pdfdokuman/2024/YKS/YERLESTIRME/tablo-3minmax_d27082024.xlsx
 https://dokuman.osym.gov.tr/pdfdokuman/2024/YKS/YERLESTIRME/sayisalbilgiler_sd27082024.pdf
@@ -39,8 +42,6 @@ https://cdn.osym.gov.tr/en-kucuk-ve-en-buyuk-puanlar-tablo-4-rps0lq-18092428.xls
 https://cdn.osym.gov.tr/en-kucuk-ve-en-buyuk-puanlar-tablo-3-0wptq7-18092428.xlsx
 https://cdn.osym.gov.tr/2026-yks-yerlestirme-sonuclarina-liskin-sayisal-bilgiler-bxo4wg-18092428.pdf
 ```
-
-The download URLs of the 2023 files were not recorded. Their checksums are below; anyone can check a copy against them.
 
 Note: in the 2025 folder name ÖSYM writes "YERLESTİRME" as a plain `I` followed by a combining dot (U+0307),
 shown above in percent-encoded form (`I%CC%87`). Typing a normal `İ` or `I` may not find the file.
@@ -94,7 +95,7 @@ The parser therefore checks 2023 against sums over all quota groups of the raw s
 | Item | Value |
 | --- | --- |
 | Rows / columns | 36,320 / 41 (all Table 4 rows of 2024, 2025 and 2026; out-of-scope rows kept with `exclusion_reason`) |
-| 2024 cohort (training) | 11,816 rows, of which 10,368 in scope; 1,312 underfilled (12.7%); history from 2023 |
+| 2024 cohort (experiment only, not in the final training data) | 11,816 rows, of which 10,368 in scope; 1,312 underfilled (12.7%); history from 2023 |
 | 2025 cohort (training) | 12,265 rows, of which 10,827 in scope; 1,789 underfilled (16.5%) |
 | 2026 cohort (test) | 12,239 rows, of which 10,716 in scope; 1,494 underfilled (13.9%) |
 | SHA-256 | `2350e111faf172f8e6792511ee89a5da698b1a7bc47741e2d600ae0012f90cba` |
