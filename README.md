@@ -29,8 +29,9 @@ python3.12 -m venv .venv
 Open `project.ipynb` with the `.venv` kernel and run all cells (about a minute and a half). The versions in `requirements.txt` are pinned
 on purpose: another scikit-learn version gives different folds and slightly different numbers.
 
-- With the raw files in `data/raw/{year}/` (see `data/raw/SOURCES.md` for URLs and checksums), the notebook rebuilds everything from them.
-- Without them, set `REBUILD_FROM_RAW = False` in the first code cell; the notebook then uses the committed CSV files.
+- The notebook starts with `REBUILD_FROM_RAW = False`: it reads the committed CSV files and runs without the raw files.
+- To rebuild everything from the raw files, put them in `data/raw/{year}/` (see `data/raw/SOURCES.md` for URLs and checksums)
+  and set `REBUILD_FROM_RAW = True` in the first code cell.
 - Slides: `jupyter nbconvert --to slides --no-input project.ipynb`.
 - Pipeline tests alone: `.venv/bin/python scripts/test_pipeline.py`.
 
